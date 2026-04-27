@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Happy Birthday Jineey 🎂❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('jineey-first.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Dark overlay for better readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Falling hearts rain effect */
+    .hearts-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .heart-drop {
+      position: absolute;
+      top: -20px;
+      font-size: 24px;
+      color: rgba(255, 80, 120, 0.9);
+      animation: fallRain 4s linear infinite;
+      text-shadow: 0 0 10px #ff1493;
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.6));
+    }
+
+    @keyframes fallRain {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Second image overlay (appears after 5 seconds) */
+    .second-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('jineey-second.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0;
+      z-index: 5;
+      transition: opacity 1.2s ease-in-out;
+      pointer-events: none;
+    }
+
+    .second-image.active {
+      opacity: 1;
+    }
+
+    /* Main content container */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 90%;
+      max-width: 750px;
+      padding: 20px;
+    }
+
+    /* Message card */
+    .message-card {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 50px;
+      padding: 35px 25px;
+      margin-top: 20px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      opacity: 0;
+      transform: scale(0.9);
+      animation: popUp 0.8s ease forwards;
+      animation-delay: 5.2s;
+    }
+
+    @keyframes popUp {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .message-card p {
+      font-size: 28px;
+      line-height: 1.5;
+      color: #fff0f5;
+      text-shadow: 0 0 15px #ff69b4;
+      margin-bottom: 20px;
+    }
+
+    .message-card .birthday-highlight {
+      font-size: 38px;
+      font-weight: bold;
+      color: #ffb6c1;
+      text-shadow: 0 0 20px #ff1493;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .message-card .emoji-line {
+      font-size: 32px;
+      letter-spacing: 8px;
+    }
+
+    .message-card .quote {
+      font-style: italic;
+      font-size: 22px;
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      border-radius: 40px;
+      margin: 15px 0;
+    }
+
+    .hint {
+      color: white;
+      font-size: 20px;
+      margin-bottom: 20px;
+      background: rgba(0,0,0,0.4);
+      display: inline-block;
+      padding: 8px 25px;
+      border-radius: 40px;
+      font-family: 'Dancing Script', cursive;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Music button (if autoplay blocked) */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,105,180,0.7);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 50px;
+      padding: 10px 18px;
+      color: white;
+      font-size: 18px;
+      z-index: 20;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: #ff1493;
+    }
+
+    @media (max-width: 600px) {
+      .message-card p {
+        font-size: 22px;
+      }
+      .message-card .birthday-highlight {
+        font-size: 30px;
+      }
+      .heart-drop {
+        font-size: 20px;
+      }
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap');
+  </style>
+</head>
+<body>
+  <!-- Falling hearts rain -->
+  <div class="hearts-rain" id="heartsRain"></div>
+
+  <!-- Second image overlay -->
+  <div class="second-image" id="secondImage"></div>
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="hint">💖 Happy Birthday Jineey 💖</div>
+    <div class="message-card" id="messageCard">
+      <div class="birthday-highlight">Happy birthday, Jineey ❤❤❤</div>
+      <p>always stay the best and at the top ✨</p>
+      <div class="quote">💬 "If you heard people say there are beautiful things,<br> they were talking about you."</div>
+      <p>Keep your profile up boss — losses are not our options.<br>
+      We are not always learners but sometimes leaders with benefits 😉 😏</p>
+      <div class="emoji-line">🎂🎈🎁💕</div>
+    </div>
+  </div>
+
+  <!-- Music button (visible if autoplay fails) -->
+  <button class="music-btn" id="playMusicBtn">🎵 Play Birthday Song</button>
+
+  <!-- Audio element with your song -->
+  <audio id="birthdaySong" loop preload="auto">
+    <!-- REPLACE "birthday-song.mp3" WITH YOUR ACTUAL FILE NAME -->
+    <source src="birthday-song.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <script>
+    // Create falling hearts rain
+    function startHeartRain() {
+      const container = document.getElementById('heartsRain');
+      const heartCount = 70;
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-drop');
+        const hearts = ['❤️', '💖', '💗', '💓', '💕', '💞', '❣️', '🧡', '💛'];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        const size = Math.floor(Math.random() * 30 + 15);
+        const leftPos = Math.random() * 100;
+        const duration = Math.random() * 3.5 + 2.5;
+        const delay = Math.random() * 5;
+        heart.style.left = leftPos + '%';
+        heart.style.fontSize = size + 'px';
+        heart.style.animationDuration = duration + 's';
+        heart.style.animationDelay = delay + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    // Show second image after 5 seconds
+    function showSecondImage() {
+      document.getElementById('secondImage').classList.add('active');
+    }
+
+    // Audio handling
+    const audio = document.getElementById('birthdaySong');
+    const playBtn = document.getElementById('playMusicBtn');
+
+    // Attempt autoplay (may be blocked by browser)
+    const tryAutoplay = () => {
+      audio.play().then(() => {
+        console.log('Autoplay success');
+        playBtn.style.display = 'none'; // hide button if playing
+      }).catch(error => {
+        console.log('Autoplay blocked:', error);
+        playBtn.style.display = 'flex'; // show button for user to tap
+      });
+    };
+
+    // Start everything
+    startHeartRain();
+    setTimeout(showSecondImage, 5000);
+    tryAutoplay();
+
+    // Manual play button: plays audio and hides itself
+    playBtn.addEventListener('click', () => {
+      audio.play().then(() => {
+        playBtn.style.display = 'none';
+      }).catch(e => console.log('Play failed:', e));
+    });
+
+    // Preload second image for smooth fade
+    const img = new Image();
+    img.src = 'jineey-second.jpg';
+  </script>
+
+  <!-- 
+    ============ INSTRUCTIONS FOR JINEEY'S BIRTHDAY PAGE WITH SONG ============
+    
+    1. Save this file as index.html
+    2. Prepare three (3) files in the SAME folder:
+       - jineey-first.jpg   (first background photo)
+       - jineey-second.jpg  (photo that appears after 5 seconds)
+       - birthday-song.mp3  (your birthday song, rename to exactly this or change the src in <audio>)
+    
+    3. Upload all three files (index.html, both .jpg, and .mp3) to a GitHub repository.
+    
+    4. Enable GitHub Pages (Settings → Pages → main branch → Save).
+    
+    5. Get the link and send to Jineey.
+    
+    6. The song will try to play automatically. If browser blocks (mobile usually does), a "Play Birthday Song" button appears – tap it to start music.
+  -->
+</body>
+</html>
